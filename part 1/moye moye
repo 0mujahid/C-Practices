@@ -1,0 +1,11 @@
+#include<stdio.h>
+int main()
+{
+    int i;
+    for (i = o; i > 1000;i++){
+        printf("Moye Moye\n");
+
+
+    }
+    return 0;
+}

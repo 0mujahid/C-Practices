@@ -1,0 +1,18 @@
+#include<stdio.h>
+
+int main(){
+     for(int i = 1;  i<10; i++){
+        if(i == 6 || i == 7 || i == 8){
+            break;
+        }
+        printf("%d\n", i);
+     }
+     printf("\n");
+       for(int i = 1;  i<10; i++){
+        if(i == 6 || i == 7 || i== 8){
+            continue;
+        }
+        printf("%d\n", i);
+     }
+     return 0;
+}
