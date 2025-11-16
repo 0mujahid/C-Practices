@@ -1,0 +1,83 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+#define MAX 4 
+int queue_array[MAX];
+int front = -1;
+int rear = -1;
+
+void insert();
+void delete_item();
+void display();
+
+int main(){
+    int choice;
+    while(1){
+
+        printf("\n\n1. Insert element to queue \n");
+        printf("2. Delete element from queue \n");
+        printf("3. Display all elements of queue \n");
+        printf("4. Quit \n");
+        printf("Enter Your Choice:");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            insert();
+            break;
+        case 2:
+            delete_item();
+            break;
+        case 3:
+            display();
+            break;
+        case 4:
+            exit(0);
+
+        default:
+            printf("Invalid Choice");
+        }
+    }
+}
+
+
+void insert(){
+    int add_item;
+    if(rear==MAX-1){
+        printf("Queue is Overflow");
+    }
+    else{
+        if(front==-1)
+            front = 0;
+        printf("Insert the element in Queue:");
+        scanf("%d", &add_item);
+        rear = rear + 1;
+        queue_array[rear] = add_item;
+    }
+}
+void delete_item(){
+    if(front==-1 || front>rear){
+        printf("Queue is Underflow");
+    }
+    else{
+        printf("Element Delete from Queue is:%d \n", queue_array[front]);
+        front = front + 1;
+
+        if(front>rear)
+            front = -1;
+            rear = -1;
+    }
+}
+void display(){
+    if (front==-1){
+        printf("Queue is empty\n");
+    }
+    else{
+        printf("Queue is:");
+        for (int i = front; i <= rear;i++)
+            printf("%d ", queue_array[i]);
+            printf("\n");
+        
+    }
+}
